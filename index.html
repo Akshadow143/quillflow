@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuillFlow — Fast AI Paraphraser & Writing Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/diff.css" />
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      QuillFlow
+    </div>
+
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="paraphrase">Paraphraser</button>
+      <button class="tab-btn" data-tab="grammar">Grammar Checker</button>
+      <button class="tab-btn" data-tab="summarize">Summarizer</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light">Theme</button>
+      <button class="icon-btn" id="settingsBtn">API Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar" id="modesToolbar">
+      <div class="modes" id="modeButtons">
+        <span class="mode-label">Modes:</span>
+        <button class="mode-btn active" data-mode="Standard">Standard</button>
+        <button class="mode-btn" data-mode="Fluency">Fluency</button>
+        <button class="mode-btn" data-mode="Formal">Formal</button>
+        <button class="mode-btn" data-mode="Simple">Simple</button>
+        <button class="mode-btn" data-mode="Creative">Creative</button>
+        <button class="mode-btn" data-mode="Expand">Expand</button>
+        <button class="mode-btn" data-mode="Shorten">Shorten</button>
+        <button class="mode-btn" data-mode="Dialogue Polish">Dialogue Polish</button>
+      </div>
+
+      <div class="slider-wrap">
+        <span>Synonyms</span>
+        <input type="range" id="synonymSlider" min="1" max="3" value="2" />
+        <strong id="synonymLabel" class="accent-text">Med</strong>
+      </div>
+    </div>
+
+    <div class="editor-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <span>ORIGINAL TEXT</span>
+          <button class="btn-ghost" id="clearBtn">Clear</button>
+        </div>
+        <textarea id="inputText" placeholder="Paste or type your text here..."></textarea>
+        <div class="panel-footer">
+          <div class="stats">
+            <span id="inputWords">0 words</span>
+            <span id="inputChars">0 chars</span>
+            <span id="inputSentences">0 sentences</span>
+            <span id="inputParagraphs">0 paragraphs</span>
+          </div>
+          <button class="btn-primary" id="runBtn">Paraphrase</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <span id="outputTitle">REWRITTEN OUTPUT</span>
+          <div class="panel-actions">
+            <button class="btn-ghost" id="diffToggle">Highlight Changes</button>
+            <button class="btn-ghost" id="copyBtn">Copy</button>
+          </div>
+        </div>
+        <div id="outputBox" class="output-box" aria-live="polite"></div>
+        <div class="panel-footer">
+          <div class="stats">
+            <span id="outputWords">0 words</span>
+            <span id="issueCount" class="accent-text">0 issues</span>
+            <span id="latencyText">Ready</span>
+          </div>
+          <span class="badge" id="engineBadge">Demo Mode</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusMsg">Tip: Add your Gemini API key(s) in API Settings for live streaming with key rollover.</span>
+      <span id="keyCountInfo">0 API keys saved</span>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>Gemini API &amp; Rollover Settings</h2>
+      <p>
+        Paste one or more Gemini API keys (one per line). Keys are stored only in your browser's
+        <code>localStorage</code> and rotate automatically if one hits a rate limit.
+      </p>
+      <textarea id="apiKeysInput" placeholder="AIzaSy...&#10;AIzaSy..."></textarea>
+
+      <label class="field-label" for="modelSelect">Model</label>
+      <select id="modelSelect">
+        <option value="auto">Auto (Best available for your key)</option>
+        <option value="gemini-flash-latest">gemini-flash-latest</option>
+        <option value="gemini-flash-lite-latest">gemini-flash-lite-latest</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+      </select>
+
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closeModalBtn">Cancel</button>
+        <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/diff.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
