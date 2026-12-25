@@ -2,6 +2,7 @@ const state = {
   tab: "paraphrase",
   mode: "Standard",
   strength: 2,
+  targetLang: "Tamil",
   showDiff: false,
   lastOutput: "",
   rawStreamOutput: "",
@@ -17,6 +18,7 @@ const el = {
   diffToggle: document.getElementById("diffToggle"),
   slider: document.getElementById("synonymSlider"),
   sliderLabel: document.getElementById("synonymLabel"),
+  translateLang: document.getElementById("translateLang"),
   inputWords: document.getElementById("inputWords"),
   inputChars: document.getElementById("inputChars"),
   inputSentences: document.getElementById("inputSentences"),
@@ -185,18 +187,31 @@ el.slider?.addEventListener("input", () => {
   if (el.sliderLabel) el.sliderLabel.textContent = ["", "Low", "Med", "High"][state.strength];
 });
 
+el.translateLang?.addEventListener("change", () => {
+  state.targetLang = el.translateLang.value;
+});
+
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     state.tab = btn.dataset.tab;
+
     const isPara = state.tab === "paraphrase";
     if (el.modesToolbar) el.modesToolbar.style.display = isPara ? "flex" : "none";
+    if (el.translateLang) el.translateLang.style.display = state.tab === "translate" ? "inline-block" : "none";
+
     if (el.runBtn) {
-      el.runBtn.textContent = state.tab === "grammar" ? "Fix Grammar" : state.tab === "summarize" ? "Summarize" : "Paraphrase";
+      el.runBtn.textContent =
+        state.tab === "grammar" ? "Fix Grammar" :
+        state.tab === "summarize" ? "Summarize" :
+        state.tab === "translate" ? "Translate" : "Paraphrase";
     }
     if (el.outputTitle) {
-      el.outputTitle.textContent = state.tab === "grammar" ? "CORRECTED TEXT" : state.tab === "summarize" ? "SUMMARY" : "REWRITTEN OUTPUT";
+      el.outputTitle.textContent =
+        state.tab === "grammar" ? "CORRECTED TEXT" :
+        state.tab === "summarize" ? "SUMMARY" :
+        state.tab === "translate" ? "TRANSLATED TEXT" : "REWRITTEN OUTPUT";
     }
   });
 });
@@ -237,5 +252,6 @@ el.saveSettingsBtn?.addEventListener("click", () => {
 
 const savedTheme = typeof QFStorage !== "undefined" ? QFStorage.getTheme() : (localStorage.getItem("qf_theme") || "dark");
 document.documentElement.setAttribute("data-theme", savedTheme);
+if (el.translateLang) el.translateLang.style.display = "none";
 updateBadge();
 updateCounts();

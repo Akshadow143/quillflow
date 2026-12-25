@@ -10,7 +10,7 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function buildPrompt(text, { tab, mode, strength }) {
+function buildPrompt(text, { tab, mode, strength, targetLang }) {
   const strengthMap = {
     1: "light changes",
     2: "moderate rephrasing",
@@ -27,6 +27,10 @@ ${text}`;
   }
   if (tab === "summarize") {
     return `Summarize the text below into concise, clear bullet points. Return only the summary.\n\nText:\n${text}`;
+  }
+  if (tab === "translate") {
+    const lang = targetLang || "English";
+    return `Translate the text below into ${lang}. Preserve tone, nuance, and natural dialogue flow. Return ONLY the translated text.\n\nText:\n${text}`;
   }
   return `Rewrite the text below in "${mode}" mode with ${strengthMap[strength]}. Do NOT return the exact same sentence; rephrase clearly. Return only the rewritten text.\n\nText:\n${text}`;
 }
@@ -130,7 +134,7 @@ async function streamGemini(text, state, onChunk, onStatus) {
 
   const selectedModel = QFStorage.getModel();
   const prompt = buildPrompt(text, state);
-  const temperature = state.strength === 3 ? 0.95 : 0.7;
+  const temperature = state.tab === "translate" ? 0.3 : state.strength === 3 ? 0.95 : 0.7;
   let lastError = "Unknown API error";
 
   for (let keyAttempt = 0; keyAttempt < keys.length; keyAttempt++) {

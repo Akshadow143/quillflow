@@ -19,6 +19,7 @@
       <button class="tab-btn active" data-tab="paraphrase">Paraphraser</button>
       <button class="tab-btn" data-tab="grammar">Grammar Checker</button>
       <button class="tab-btn" data-tab="summarize">Summarizer</button>
+      <button class="tab-btn" data-tab="translate">Translate</button>
     </div>
 
     <div class="header-actions">
@@ -62,7 +63,15 @@
             <span id="inputSentences">0 sentences</span>
             <span id="inputParagraphs">0 paragraphs</span>
           </div>
-          <button class="btn-primary" id="runBtn">Paraphrase</button>
+          <div class="panel-actions">
+            <select id="translateLang" aria-label="Target Language" style="display:none;">
+              <option value="Tamil">Tamil</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Japanese">Japanese</option>
+            </select>
+            <button class="btn-primary" id="runBtn">Paraphrase</button>
+          </div>
         </div>
       </section>
 
