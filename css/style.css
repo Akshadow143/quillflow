@@ -481,3 +481,46 @@ textarea, .output-box {
     line-height: 1.4;
   }
 }
+@media (max-width: 768px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  header,
+  main,
+  .toolbar,
+  .editor-grid,
+  .panel,
+  .panel-header,
+  .panel-footer,
+  .status-bar {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .toolbar,
+  .panel {
+    overflow: hidden;
+  }
+
+  .modes {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .output-box {
+    overflow-wrap: anywhere;
+  }
+}
